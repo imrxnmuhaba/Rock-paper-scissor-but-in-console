@@ -1,170 +1,152 @@
-function getHumanChoice() {
-  let input = prompt('Write Rock, Paper, or Scissor' , '').toUpperCase()
-  // in the above variable as u can see we set any of the entries to upper case so it wont be case sensitive
+// function getHumanChoice() {
+// //   let input = prompt('Write Rock, Paper, or Scissor' , '').toUpperCase()
+//   // in the above variable as u can see we set any of the entries to upper case so it wont be case sensitive
 
 
-  if (input === 'ROCK') {
-    return 'ROCK'
-} else if (input === 'PAPER') {
-    return 'PAPER'
- } else if(input === 'SCISSOR') {
-    return 'SCISSOR'
-  }
-  else{
-    alert('wrong input, try again');
-    return getHumanChoice();
-  }
-}
+//   if (input === 'ROCK') {
+//     return 'ROCK'
+// } else if (input === 'PAPER') {
+//     return 'PAPER'
+//  } else if(input === 'SCISSOR') {
+//     return 'SCISSOR'
+//   }
+//   else{
+//     alert('wrong input, try again');
+//     return getHumanChoice();
+//   }
+// }
 
-function getComputerChoice(min,max) {
-  max = Math.floor(max) 
-  randomIndex = Math.floor(Math.random() * max)
+function getComputerChoice(max) {
 
+  randomIndex = Math.floor(Math.random() * max);
   if (randomIndex === 0) {
    return "ROCK"
   } else if( randomIndex === 1) {
    return 'PAPER'
-  } else {
+  } else{
      return 'SCISSOR'
     }
 }
+    
 
 function playRound(humanChoice, computerChoice) {
 
    if (humanChoice === computerChoice) {
     return 'tie'
   } else  if (humanChoice === 'ROCK' && computerChoice === 'PAPER') {
-    return 'you lose'
+    return 'lose'
   } else if (humanChoice === 'ROCK' && computerChoice === 'SCISSOR') {
-    return 'you win'
+    return 'win'
   } else if (humanChoice === 'SCISSOR' && computerChoice === 'PAPER') {
-    return 'you win'
+    return 'win'
   } else if (humanChoice === 'SCISSOR' && computerChoice === 'ROCK') {
-    return 'you lose'
+    return 'lose'
   } else if (humanChoice === 'PAPER' && computerChoice === 'ROCK') {
-    return 'you win'
+    return 'win'
   } else if (humanChoice === 'PAPER' && computerChoice === 'SCISSOR') {
-    return 'you lose'
+    return 'lose'
   } 
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice(0,3);
+let humanScore = 0
+let computerScore = 0
+  
+  function surprise() {
+    confetti({
+      particleCount: 150,
+      spread: 70,
+      origin: {y: 0.18, x:0.1}
+    })
+  }
+
 
 
 // Call playRound(), store its result in a variable, and use that variable in your if/else conditions.
 
-let humanScore = 0
-let computerScore = 0
+let rock = document.getElementById('rock')
+let paper = document.querySelector('#paper')
+let scissor = document.getElementById('scissor')
+let par = document.querySelector('.result');
+let score = document.querySelector('.score');
+let winner = document.querySelector('.winner');
+let reset = document.querySelector('.reset');
 
-let result = playRound(humanSelection,computerSelection)
+  function scoreBoard() {
+  score.textContent = `Human: ${humanScore} - Computer: ${computerScore}`
+  par.textContent = `Result: ${result}`;
+} 
 
+  rock.addEventListener('click', rocked);
+  function rocked(e){
+    computer = getComputerChoice(3)
+    result =playRound('ROCK', computer)
+    if(result == 'win') {
+      humanScore +=1
+    } else if(result == 'lose'){
+      computerScore +=1;
+    }
+    scoreBoard();
 
-function playGame() {  
+    showWinner();
+  }
+  paper.addEventListener('click', papered);
+  function papered(e){
+    computer = getComputerChoice(3)
+    result = playRound('PAPER', computer)
+        if(result == 'win') {
+      humanScore +=1
+    } else if(result == 'lose'){
+      computerScore +=1;
+    }
+    scoreBoard();
 
-  if (result === 'you win') {
-    humanScore ++
-    return humanScore
-  } else if (result === 'you lose') {
-     computerScore ++ 
-     return computerScore
-  } else {
-    return  0
+    showWinner();
+  }
+  scissor.addEventListener('click', scissored);
+  function scissored(e){
+    computer = getComputerChoice(3)
+    result = playRound('SCISSOR', computer)
+        if(result == 'win') {
+      humanScore +=1
+    } else if(result == 'lose'){
+      computerScore +=1;
+    }
+    scoreBoard();
+    
+    showWinner();
   }
 
+  function showWinner(){ 
+     if (humanScore == 5 || computerScore == 5 ){
+  paper.removeEventListener('click', papered);
+  rock.removeEventListener('click', rocked);
+  scissor.removeEventListener('click', scissored);
+
+  if(humanScore == 5) {
+  winner.textContent = 'Human won';
+  surprise();
+  } else if(computerScore == 5){
+  winner.textContent = 'Computer won';
+  surprise();
+    }
+  };
 }
 
-console.log(playRound(humanSelection,computerSelection))
-console.log(playGame())
+reset.addEventListener('click', cleared)
+function cleared(){
 
-const humanSelection2 = getHumanChoice()
-const computerSelection2 = getComputerChoice(0,3)
-
-let result2 = playRound(humanSelection2,computerSelection2)
-
-function playGame2() {
-  if (result2 === 'you win') {
-    humanScore ++
-    return humanScore
-  } else if (result2 === 'you lose') {
-     computerScore ++ 
-     return computerScore
-  } else {
-    return  0
-  }
-}
-
-console.log(result2)
-console.log(playGame2())
-
-const humanSelection3 = getHumanChoice()
-const computerSelection3 = getComputerChoice(0,3)
-
-let result3 = playRound(humanSelection3,computerSelection3)
-
-function playGame3() {
-  if (result3 === 'you win') {
-    humanScore ++
-    return humanScore
-  } else if (result3 === 'you lose') {
-     computerScore ++ 
-     return computerScore
-  } else {
-    return  0
-  }
-}
-
-console.log(result3)
-console.log(playGame3())
-
-const humanSelection4 = getHumanChoice()
-const computerSelection4 = getComputerChoice(0,3)
-
-let result4 = playRound(humanSelection4,computerSelection4)
-
-function playGame4() {
-  if (result4 === 'you win') {
-    humanScore ++
-    return humanScore
-  } else if (result4 === 'you lose') {
-     computerScore ++ 
-     return computerScore
-  } else {
-    return  0
-  }
-}
-
-console.log(result4)
-console.log(playGame4())
-
-const humanSelection5 = getHumanChoice()
-const computerSelection5 = getComputerChoice(0,3)
-
-let result5 = playRound(humanSelection5,computerSelection5)
-
-function playGame5() {
-  if (result5 === 'you win') {
-    humanScore ++
-    return humanScore
-  } else if (result5 === 'you lose') {
-     computerScore ++ 
-     return computerScore
-  } else {
-    return  0
-  }
-}
-
-console.log(result5)
-console.log(playGame5())
-
-function showWinner() {
-
-  if (humanScore > computerScore){
-   return 'you win'
-  } else if(humanScore < computerScore) {
-    return 'you lost'
-  } else{return 'tied'}
-
-}
-
-console.log(showWinner())
+  humanScore = 0;
+  computerScore = 0;
+  result = '';
+  scoreBoard();
+  winner.textContent = '';
+  //First remove the event listener
+  paper.removeEventListener('click', papered);
+  rock.removeEventListener('click', rocked);
+  scissor.removeEventListener('click', scissored);
+  // Then add the event listener
+  paper.addEventListener('click', papered);
+  rock.addEventListener('click', rocked);
+  scissor.addEventListener('click', scissored);
+  
+};
